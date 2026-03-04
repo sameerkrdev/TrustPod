@@ -1,59 +1,47 @@
-import { Link } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { Button } from '@/components/ui/button';
+import { Text } from '@/components/ui/text';
+import Link from 'expo-router/link';
+import { View } from 'react-native';
+
+const ViewComponent = View as any;
+const ReusableText = Text as any;
+const ReusableButton = Button as any;
 
 export default function HomeScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>TrustPod Basic Expo Router App</Text>
-      <Text style={styles.subtitle}>
-        This home page lives at <Text style={styles.code}>app/(tabs)/index.tsx</Text>.
-      </Text>
+    <ViewComponent className="flex-1 justify-center gap-3 p-5">
+      <ReusableText variant="h3">TrustPod Basic Expo Router App</ReusableText>
+      <ReusableText className="text-muted-foreground">
+        This home page lives at app/(tabs)/index.tsx.
+      </ReusableText>
 
-      <View style={styles.links}>
-        <Link href="/about" style={styles.link}>
-          Go to About
+      <ViewComponent className="mt-2 gap-2">
+        <Link href="/about" asChild>
+          <ReusableButton variant="outline">
+            <ReusableText>Go to About</ReusableText>
+          </ReusableButton>
         </Link>
-        <Link href="/feed" style={styles.link}>
-          Open Feed tab
+        <Link href="/feed" asChild>
+          <ReusableButton variant="outline">
+            <ReusableText>Open Feed tab</ReusableText>
+          </ReusableButton>
         </Link>
-        <Link href="/feed/42" withAnchor style={styles.link}>
-          Open Feed Post 42 (withAnchor)
+        <Link href="/feed/42" withAnchor asChild>
+          <ReusableButton variant="outline">
+            <ReusableText>Open Feed Post 42 (withAnchor)</ReusableText>
+          </ReusableButton>
         </Link>
-        <Link href="/user/sameer" style={styles.link}>
-          Open dynamic user route
+        <Link href="/user/sameer" asChild>
+          <ReusableButton variant="outline">
+            <ReusableText>Open dynamic user route</ReusableText>
+          </ReusableButton>
         </Link>
-        <Link href="/modal" style={styles.link}>
-          Open modal route
+        <Link href="/modal" asChild>
+          <ReusableButton variant="outline">
+            <ReusableText>Open modal route</ReusableText>
+          </ReusableButton>
         </Link>
-      </View>
-    </View>
+      </ViewComponent>
+    </ViewComponent>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-    justifyContent: 'center',
-    gap: 12,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: '700',
-  },
-  subtitle: {
-    fontSize: 15,
-    color: '#4B5563',
-  },
-  code: {
-    fontFamily: 'monospace',
-  },
-  links: {
-    gap: 8,
-    marginTop: 10,
-  },
-  link: {
-    fontSize: 16,
-    color: '#2563EB',
-  },
-});

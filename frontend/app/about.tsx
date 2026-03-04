@@ -1,29 +1,16 @@
+import { Text } from '@/components/ui/text';
 import { Stack } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { View } from 'react-native';
+
+const ViewComponent = View as any;
+const ReusableText = Text as any;
 
 export default function AboutScreen() {
   return (
-    <View style={styles.container}>
+    <ViewComponent className="flex-1 items-center justify-center gap-2 p-5">
       <Stack.Screen options={{ title: 'About' }} />
-      <Text style={styles.title}>About</Text>
-      <Text style={styles.subtitle}>Static route example at /about.</Text>
-    </View>
+      <ReusableText variant="h3">About</ReusableText>
+      <ReusableText className="text-muted-foreground">Static route example at /about.</ReusableText>
+    </ViewComponent>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    padding: 20,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: '700',
-  },
-  subtitle: {
-    color: '#4B5563',
-  },
-});

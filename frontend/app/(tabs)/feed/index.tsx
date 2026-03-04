@@ -1,45 +1,28 @@
-import { Link } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { Button } from '@/components/ui/button';
+import { Text } from '@/components/ui/text';
+import Link from 'expo-router/link';
+import { View } from 'react-native';
 
 const POSTS = ['101', '202', '303'];
+const ViewComponent = View as any;
+const ReusableText = Text as any;
+const ReusableButton = Button as any;
 
 export default function FeedIndexScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Feed</Text>
-      <Text style={styles.subtitle}>Nested stack index route at /feed.</Text>
+    <ViewComponent className="flex-1 justify-center gap-3 p-5">
+      <ReusableText variant="h3">Feed</ReusableText>
+      <ReusableText className="text-muted-foreground">Nested stack index route at /feed.</ReusableText>
 
-      <View style={styles.links}>
+      <ViewComponent className="mt-2 gap-2">
         {POSTS.map((postId) => (
-          <Link key={postId} href={`/feed/${postId}`} style={styles.link}>
-            Open post {postId}
+          <Link key={postId} href={`/feed/${postId}`} asChild>
+            <ReusableButton variant="outline">
+              <ReusableText>Open post {postId}</ReusableText>
+            </ReusableButton>
           </Link>
         ))}
-      </View>
-    </View>
+      </ViewComponent>
+    </ViewComponent>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-    justifyContent: 'center',
-    gap: 12,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: '700',
-  },
-  subtitle: {
-    color: '#4B5563',
-  },
-  links: {
-    gap: 8,
-    marginTop: 8,
-  },
-  link: {
-    color: '#2563EB',
-    fontSize: 16,
-  },
-});
