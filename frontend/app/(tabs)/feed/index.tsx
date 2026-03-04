@@ -10,7 +10,7 @@ const ReusableButton = Button as any;
 
 export default function FeedIndexScreen() {
   return (
-    <ViewComponent className="flex-1 justify-center gap-3 p-5">
+    <ViewComponent className="flex-1 justify-center gap-3 bg-background p-5">
       <ReusableText variant="h3">Feed</ReusableText>
       <ReusableText className="text-muted-foreground">Nested stack index route at /feed.</ReusableText>
 

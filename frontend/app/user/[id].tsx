@@ -12,7 +12,7 @@ export default function UserScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
 
   return (
-    <ViewComponent className="flex-1 items-center justify-center gap-3 p-6">
+    <ViewComponent className="flex-1 items-center justify-center gap-3 bg-background p-6">
       <ReusableText variant="h3">User Profile</ReusableText>
       <ReusableText className="text-muted-foreground">Dynamic user id: {id}</ReusableText>
       <Link href="/" asChild>
