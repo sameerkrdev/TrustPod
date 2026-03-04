@@ -9,7 +9,7 @@ const ReusableButton = Button as any;
 
 export default function ModalScreen() {
   return (
-    <ViewComponent className="flex-1 items-center justify-center gap-3 p-6">
+    <ViewComponent className="flex-1 items-center justify-center gap-3 bg-background p-6">
       <ReusableText variant="h3">Modal Screen</ReusableText>
       <ReusableText className="text-center text-muted-foreground">
         Presented by Stack screen option in root layout.

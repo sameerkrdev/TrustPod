@@ -12,7 +12,7 @@ export default function FeedPostScreen() {
   const { postId } = useLocalSearchParams<{ postId: string }>();
 
   return (
-    <ViewComponent className="flex-1 items-center justify-center gap-3 p-6">
+    <ViewComponent className="flex-1 items-center justify-center gap-3 bg-background p-6">
       <ReusableText variant="h3">Feed Post</ReusableText>
       <ReusableText className="text-muted-foreground">Dynamic route param: {postId}</ReusableText>
       <Link href="/feed" asChild>

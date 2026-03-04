@@ -9,7 +9,7 @@ const ReusableButton = Button as any;
 
 export default function HomeScreen() {
   return (
-    <ViewComponent className="flex-1 justify-center gap-3 p-5">
+    <ViewComponent className="flex-1 justify-center gap-3 bg-background p-5">
       <ReusableText variant="h3">TrustPod Basic Expo Router App</ReusableText>
       <ReusableText className="text-muted-foreground">
         This home page lives at app/(tabs)/index.tsx.
